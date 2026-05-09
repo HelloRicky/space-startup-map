@@ -3,702 +3,146 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Space Startup Market Map</title>
-  <meta name="description" content="A visual market map of space startups enabled by cheaper launch economics." />
+  <title>Space Startup Atlas</title>
+  <meta name="description" content="A visual atlas of space startups enabled by cheaper launch economics." />
   <style>
-    :root {
-      --void: #050711;
-      --void-2: #090d1d;
-      --ink: #f4f0df;
-      --muted: #a9a7b7;
-      --line: rgba(244, 240, 223, .16);
-      --gold: #ffcb68;
-      --orange: #ff7a3d;
-      --cyan: #67e8f9;
-      --green: #9cf57a;
-      --violet: #c084fc;
-      --pink: #ff6aa2;
-      --panel: rgba(255, 255, 255, .055);
-      --panel-2: rgba(255, 255, 255, .09);
-      --shadow: 0 24px 80px rgba(0,0,0,.45);
+    :root{
+      --bg:#040712; --ink:#f6f0dc; --muted:#a9a6b5; --line:rgba(246,240,220,.16);
+      --gold:#ffd166; --orange:#ff6b35; --cyan:#5ee7ff; --green:#91f77d; --pink:#ff5fa2; --violet:#b892ff;
+      --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.115); --shadow:0 28px 90px rgba(0,0,0,.45);
     }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(255, 122, 61, .22), transparent 25rem),
-        radial-gradient(circle at 82% 4%, rgba(103, 232, 249, .20), transparent 24rem),
-        radial-gradient(circle at 65% 80%, rgba(192, 132, 252, .17), transparent 28rem),
-        linear-gradient(160deg, #03040b 0%, var(--void) 42%, #0c1025 100%);
-      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .38;
-      background-image:
-        radial-gradient(circle, rgba(255,255,255,.75) 0 1px, transparent 1.5px),
-        radial-gradient(circle, rgba(255,255,255,.35) 0 1px, transparent 1.2px);
-      background-size: 89px 89px, 137px 137px;
-      background-position: 0 0, 32px 55px;
-      mask-image: linear-gradient(to bottom, black, transparent 82%);
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .13;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-      mix-blend-mode: screen;
-    }
-
-    a { color: inherit; }
-
-    .shell {
-      width: min(1180px, calc(100vw - 32px));
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      padding: 22px 0;
-      color: var(--muted);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      font-size: 13px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink);
-      font-weight: 800;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, rgba(255,203,104,.28), rgba(103,232,249,.12));
-      box-shadow: 0 0 28px rgba(255,203,104,.22);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-
-    .nav-links a:hover { color: var(--gold); }
-
-    .hero {
-      min-height: 76vh;
-      display: grid;
-      grid-template-columns: 1.08fr .92fr;
-      gap: 44px;
-      align-items: center;
-      padding: 48px 0 80px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 13px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--gold);
-      background: rgba(255,255,255,.045);
-      backdrop-filter: blur(14px);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      font-size: 12px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--green);
-      box-shadow: 0 0 18px var(--green);
-    }
-
-    h1 {
-      margin: 24px 0 18px;
-      font-size: clamp(48px, 8vw, 108px);
-      line-height: .88;
-      letter-spacing: -.07em;
-      max-width: 780px;
-    }
-
-    .hero h1 span {
-      color: transparent;
-      background: linear-gradient(95deg, var(--gold), var(--orange) 45%, var(--cyan));
-      -webkit-background-clip: text;
-      background-clip: text;
-    }
-
-    .lead {
-      max-width: 690px;
-      color: #d7d1bc;
-      font-size: clamp(18px, 2vw, 24px);
-      line-height: 1.52;
-      margin: 0 0 30px;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 28px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      border: 1px solid var(--line);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
-    }
-
-    .button.primary {
-      background: var(--ink);
-      color: #080914;
-      box-shadow: 0 16px 44px rgba(255,203,104,.16);
-    }
-
-    .button.secondary { background: rgba(255,255,255,.05); color: var(--ink); }
-    .button:hover { transform: translateY(-2px); border-color: rgba(255,203,104,.55); }
-
-    .orbit-card {
-      position: relative;
-      min-height: 560px;
-      border: 1px solid var(--line);
-      border-radius: 34px;
-      background: linear-gradient(155deg, rgba(255,255,255,.10), rgba(255,255,255,.035));
-      backdrop-filter: blur(20px);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .orbit-card::before {
-      content: "";
-      position: absolute;
-      inset: 36px;
-      border: 1px dashed rgba(244,240,223,.18);
-      border-radius: 50%;
-      animation: spin 28s linear infinite;
-    }
-
-    .orbit-card::after {
-      content: "";
-      position: absolute;
-      inset: 92px;
-      border: 1px dashed rgba(103,232,249,.20);
-      border-radius: 50%;
-      animation: spin 18s linear infinite reverse;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .planet {
-      position: absolute;
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      background:
-        radial-gradient(circle at 35% 30%, #fff6bc, transparent 18%),
-        linear-gradient(135deg, #ffcb68, #ff7a3d 52%, #4d2368);
-      box-shadow: inset -22px -18px 42px rgba(0,0,0,.32), 0 0 70px rgba(255,122,61,.35);
-      z-index: 3;
-    }
-
-    .sat {
-      position: absolute;
-      z-index: 4;
-      display: grid;
-      place-items: center;
-      width: 138px;
-      min-height: 70px;
-      padding: 10px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: rgba(5,7,17,.72);
-      backdrop-filter: blur(10px);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      font-size: 12px;
-      line-height: 1.25;
-      text-align: center;
-      box-shadow: 0 16px 40px rgba(0,0,0,.28);
-    }
-
-    .sat b { color: var(--gold); display: block; font-size: 13px; margin-bottom: 3px; }
-    .s1 { left: 28px; top: 88px; }
-    .s2 { right: 26px; top: 118px; }
-    .s3 { left: 56px; bottom: 90px; }
-    .s4 { right: 54px; bottom: 72px; }
-    .s5 { left: 50%; transform: translateX(-50%); bottom: 22px; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin: -34px auto 86px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .stat {
-      padding: 22px;
-      border-radius: 24px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.06);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 18px 50px rgba(0,0,0,.24);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 34px;
-      line-height: 1;
-      color: var(--gold);
-      letter-spacing: -.05em;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      font-size: 13px;
-    }
-
-    section { padding: 70px 0; }
-
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 28px;
-      margin-bottom: 26px;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: clamp(34px, 4.5vw, 64px);
-      line-height: .95;
-      letter-spacing: -.05em;
-    }
-
-    .section-note {
-      max-width: 430px;
-      color: var(--muted);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      font-size: 14px;
-      line-height: 1.55;
-    }
-
-    .market-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .tile {
-      position: relative;
-      min-height: 260px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: var(--panel);
-      overflow: hidden;
-      transition: transform .2s ease, border-color .2s ease, background .2s ease;
-    }
-
-    .tile:hover {
-      transform: translateY(-5px);
-      border-color: rgba(255,203,104,.44);
-      background: var(--panel-2);
-    }
-
-    .tile::after {
-      content: attr(data-index);
-      position: absolute;
-      right: 16px;
-      top: 8px;
-      color: rgba(244,240,223,.07);
-      font-size: 82px;
-      font-weight: 900;
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      letter-spacing: -.08em;
-    }
-
-    .tag {
-      display: inline-flex;
-      padding: 7px 10px;
-      border-radius: 999px;
-      color: #060814;
-      background: var(--accent, var(--gold));
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .tile h3 {
-      position: relative;
-      margin: 18px 0 12px;
-      font-size: 27px;
-      line-height: 1;
-      letter-spacing: -.035em;
-      z-index: 1;
-    }
-
-    .tile p {
-      position: relative;
-      z-index: 1;
-      color: #d2ccba;
-      line-height: 1.55;
-      margin: 0 0 16px;
-      font-size: 15px;
-    }
-
-    .companies {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .chip {
-      border: 1px solid rgba(244,240,223,.18);
-      background: rgba(0,0,0,.20);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 7px 10px;
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      font-size: 12px;
-    }
-
-    .insight {
-      display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .big-card, .rank-card {
-      border: 1px solid var(--line);
-      border-radius: 34px;
-      background: linear-gradient(155deg, rgba(255,255,255,.09), rgba(255,255,255,.035));
-      box-shadow: var(--shadow);
-      padding: 28px;
-    }
-
-    .big-card blockquote {
-      margin: 0;
-      font-size: clamp(28px, 4vw, 52px);
-      line-height: 1.02;
-      letter-spacing: -.055em;
-    }
-
-    .big-card blockquote span { color: var(--gold); }
-    .big-card p { color: var(--muted); line-height: 1.55; font-family: ui-sans-serif, system-ui, sans-serif; }
-
-    .rank-list { display: grid; gap: 10px; }
-
-    .rank {
-      display: grid;
-      grid-template-columns: 42px 1fr auto;
-      gap: 14px;
-      align-items: center;
-      padding: 13px 14px;
-      border-radius: 18px;
-      background: rgba(255,255,255,.055);
-      border: 1px solid rgba(244,240,223,.10);
-      font-family: ui-sans-serif, system-ui, sans-serif;
-    }
-
-    .rank em {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-style: normal;
-      font-weight: 900;
-      color: #050711;
-      background: var(--gold);
-    }
-
-    .rank b { display: block; }
-    .rank small { color: var(--muted); }
-    .rank .horizon { color: var(--cyan); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
-
-    .australia {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .au-card {
-      padding: 24px;
-      border-radius: 30px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.06);
-      min-height: 210px;
-    }
-
-    .au-card h3 { font-size: 30px; margin: 0 0 10px; letter-spacing: -.04em; }
-    .au-card p { color: #d3cdba; line-height: 1.55; }
-    .au-card a { color: var(--gold); font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 800; }
-
-    footer {
-      padding: 50px 0 70px;
-      color: var(--muted);
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      border-top: 1px solid var(--line);
-      margin-top: 60px;
-    }
-
-    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-
-    .reveal { animation: rise .7s ease both; }
-    .delay-1 { animation-delay: .08s; }
-    .delay-2 { animation-delay: .16s; }
-    .delay-3 { animation-delay: .24s; }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 920px) {
-      .hero, .insight, .australia { grid-template-columns: 1fr; }
-      .orbit-card { min-height: 460px; }
-      .market-grid { grid-template-columns: 1fr 1fr; }
-      .stats { grid-template-columns: 1fr 1fr; margin-top: 0; }
-      .nav { align-items: flex-start; }
-    }
-
-    @media (max-width: 640px) {
-      .nav { display: block; }
-      .nav-links { justify-content: flex-start; margin-top: 16px; }
-      .market-grid, .stats { grid-template-columns: 1fr; }
-      .section-head { display: block; }
-      .section-note { margin-top: 14px; }
-      .orbit-card { display: none; }
-      section { padding: 48px 0; }
-      .rank { grid-template-columns: 38px 1fr; }
-      .rank .horizon { grid-column: 2; }
-    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,Cambria,serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 8%,rgba(255,107,53,.28),transparent 28rem),radial-gradient(circle at 88% 2%,rgba(94,231,255,.22),transparent 28rem),radial-gradient(circle at 72% 78%,rgba(184,146,255,.18),transparent 30rem),linear-gradient(150deg,#02030a,#070a19 48%,#0b1027);z-index:-3}
+    body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.34;background-image:radial-gradient(circle,rgba(255,255,255,.75) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(255,255,255,.35) 0 1px,transparent 1.2px);background-size:91px 91px,143px 143px;background-position:0 0,37px 61px;mask-image:linear-gradient(#000,transparent 88%);z-index:-2}
+    a{color:inherit}.shell{width:min(1220px,calc(100vw - 32px));margin:auto;position:relative}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:var(--muted);font:800 12px/1 ui-sans-serif,system-ui;letter-spacing:.14em;text-transform:uppercase}.brand{display:flex;gap:10px;align-items:center;color:var(--ink)}.brand i{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-style:normal;background:linear-gradient(140deg,rgba(255,209,102,.3),rgba(94,231,255,.14));box-shadow:0 0 30px rgba(255,209,102,.22)}.nav a{text-decoration:none;margin-left:18px}.nav a:hover{color:var(--gold)}
+    .hero{min-height:78vh;display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;padding:42px 0 64px}.eyebrow{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:999px;padding:9px 13px;color:var(--gold);font:900 12px/1 ui-sans-serif,system-ui;letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(14px)}.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 18px var(--green)}
+    h1{font-size:clamp(52px,8.2vw,112px);line-height:.86;letter-spacing:-.075em;margin:23px 0 18px}.hot{color:transparent;background:linear-gradient(96deg,var(--gold),var(--orange) 42%,var(--cyan));-webkit-background-clip:text;background-clip:text}.lead{font-size:clamp(18px,2vw,23px);line-height:1.45;color:#ddd4bf;max-width:650px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:1px solid var(--line);border-radius:999px;padding:14px 18px;text-decoration:none;font:900 14px/1 ui-sans-serif,system-ui;transition:.2s}.btn:first-child{background:var(--ink);color:#060814}.btn:hover{transform:translateY(-2px);border-color:rgba(255,209,102,.55)}
+    .mission-control{position:relative;min-height:620px;border:1px solid var(--line);border-radius:36px;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035));box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(18px)}
+    .mission-control svg{position:absolute;inset:0;width:100%;height:100%}.orbit{fill:none;stroke:rgba(246,240,220,.14);stroke-width:1.3;stroke-dasharray:7 9}.orbit.c{stroke:rgba(94,231,255,.22)}.earth{filter:drop-shadow(0 0 46px rgba(255,107,53,.38))}.node{position:absolute;width:148px;padding:10px 11px;border:1px solid rgba(246,240,220,.18);border-radius:18px;background:rgba(4,7,18,.74);box-shadow:0 18px 44px rgba(0,0,0,.33);font:700 12px/1.18 ui-sans-serif,system-ui;text-align:center;backdrop-filter:blur(10px)}.node b{display:block;font-size:14px;margin-bottom:4px}.node.launch{left:7%;top:10%;color:var(--orange)}.node.data{right:7%;top:12%;color:var(--cyan)}.node.connect{left:4%;bottom:18%;color:var(--green)}.node.infra{right:5%;bottom:16%;color:var(--violet)}.node.moon{left:50%;bottom:5%;transform:translateX(-50%);color:var(--gold)}.node.make{left:42%;top:6%;color:var(--pink)}
+    .ticker{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:-28px 0 74px;position:relative;z-index:2}.metric{border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.075);padding:19px 20px;backdrop-filter:blur(16px)}.metric strong{font-size:36px;line-height:1;color:var(--gold);letter-spacing:-.06em;display:block}.metric span{font:700 13px/1.3 ui-sans-serif,system-ui;color:var(--muted)}
+    section{padding:68px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}h2{font-size:clamp(36px,5vw,68px);letter-spacing:-.06em;line-height:.92;margin:0}.note{max-width:440px;color:var(--muted);font:500 14px/1.55 ui-sans-serif,system-ui}
+    .visual-board{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.map-panel,.side-panel,.horizon,.au-map{border:1px solid var(--line);border-radius:34px;background:linear-gradient(150deg,rgba(255,255,255,.095),rgba(255,255,255,.035));box-shadow:var(--shadow);overflow:hidden}.map-panel{padding:22px;min-height:720px;position:relative}.market-svg{width:100%;height:670px;display:block}.label{font:900 14px ui-sans-serif,system-ui;fill:#050711}.small-label{font:700 11px ui-sans-serif,system-ui;fill:rgba(246,240,220,.84)}.tiny{font:700 10px ui-sans-serif,system-ui;fill:rgba(246,240,220,.66)}
+    .legend{display:grid;gap:10px;padding:22px}.legend h3{font-size:32px;line-height:1;letter-spacing:-.045em;margin:0 0 6px}.legend-item{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;border:1px solid rgba(246,240,220,.12);border-radius:18px;background:rgba(255,255,255,.052);padding:12px}.dot{width:36px;height:36px;border-radius:50%;background:var(--c);box-shadow:0 0 28px color-mix(in srgb,var(--c) 42%,transparent)}.legend b{font:900 14px ui-sans-serif,system-ui}.legend p{margin:2px 0 0;color:var(--muted);font:500 12px/1.35 ui-sans-serif,system-ui}
+    .horizon{margin-top:18px;padding:22px}.horizon h3,.au-map h3{font-size:34px;margin:0 0 20px;letter-spacing:-.05em}.bars{display:grid;gap:14px}.bar{position:relative;min-height:78px;border:1px solid rgba(246,240,220,.12);border-radius:20px;background:rgba(255,255,255,.045);overflow:hidden;padding:16px;font:700 13px/1.35 ui-sans-serif,system-ui}.bar:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,var(--c),transparent);opacity:.34}.bar b,.bar span{position:relative}.bar b{display:block;font-size:16px}.bar span{color:var(--muted)}
+    .thesis-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}.quote{border:1px solid var(--line);border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035));padding:30px;box-shadow:var(--shadow)}.quote blockquote{font-size:clamp(31px,4.5vw,58px);line-height:.98;letter-spacing:-.065em;margin:0}.quote p{font:500 15px/1.55 ui-sans-serif,system-ui;color:var(--muted)}.flow{border:1px solid var(--line);border-radius:34px;background:rgba(255,255,255,.055);padding:28px;display:grid;gap:14px}.flow-step{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}.badge{height:72px;border-radius:24px;display:grid;place-items:center;background:var(--c);color:#060814;font:1000 28px/1 ui-sans-serif,system-ui;box-shadow:0 0 34px color-mix(in srgb,var(--c) 30%,transparent)}.flow-step h3{margin:0;font-size:25px;letter-spacing:-.04em}.flow-step p{margin:3px 0 0;color:var(--muted);font:500 13px/1.4 ui-sans-serif,system-ui}
+    .au-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.au-map{padding:24px;position:relative}.au-svg{width:100%;height:430px}.au-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.au-card{border:1px solid rgba(246,240,220,.13);border-radius:25px;background:rgba(255,255,255,.065);padding:20px;min-height:170px}.au-card h4{font-size:25px;margin:0 0 8px;letter-spacing:-.04em}.au-card p{font:500 13px/1.45 ui-sans-serif,system-ui;color:#d8cfbd;margin:0 0 12px}.au-card a{font:900 12px ui-sans-serif,system-ui;color:var(--gold)}
+    footer{border-top:1px solid var(--line);padding:46px 0 70px;color:var(--muted);font:700 13px ui-sans-serif,system-ui}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.reveal{animation:rise .7s ease both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @media(max-width:980px){.hero,.visual-board,.thesis-grid,.au-layout{grid-template-columns:1fr}.ticker{grid-template-columns:1fr 1fr}.mission-control{min-height:520px}.map-panel{min-height:auto}.market-svg{height:560px}.nav{align-items:flex-start}.nav div:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end}}
+    @media(max-width:640px){.nav{display:block}.nav div:last-child{margin-top:14px;justify-content:flex-start}.mission-control{display:none}.ticker,.au-cards{grid-template-columns:1fr}.section-head{display:block}.note{margin-top:12px}.market-svg{height:720px}.flow-step{grid-template-columns:56px 1fr}.badge{height:56px;border-radius:18px;font-size:22px}}
   </style>
 </head>
 <body>
   <div class="shell">
-    <nav class="nav">
-      <div class="brand"><span class="brand-mark">✦</span> Space Startup Map</div>
-      <div class="nav-links">
-        <a href="#market">Market</a>
-        <a href="#thesis">Thesis</a>
-        <a href="#australia">Australia</a>
-      </div>
-    </nav>
+    <nav class="nav"><div class="brand"><i>✦</i> Space Startup Atlas</div><div><a href="#map">Visual map</a><a href="#thesis">Thesis</a><a href="#australia">Australia</a></div></nav>
 
     <header class="hero">
       <div>
-        <div class="eyebrow reveal"><span class="pulse"></span> Cheaper launch changed the game</div>
-        <h1 class="reveal delay-1">The new space economy is <span>downstream</span>.</h1>
-        <p class="lead reveal delay-2">SpaceX made orbit cheaper and more routine. The resulting startup wave is less about building another rocket — and more about satellite data, orbital logistics, space infrastructure, climate intelligence, and remote connectivity.</p>
-        <div class="cta-row reveal delay-3">
-          <a class="button primary" href="#market">Explore the market →</a>
-          <a class="button secondary" href="#thesis">See the investment thesis</a>
-        </div>
+        <div class="eyebrow reveal"><span class="pulse"></span> Cheaper launch → new markets</div>
+        <h1 class="reveal d1">Space startups as a <span class="hot">market system</span>.</h1>
+        <p class="lead reveal d2">A visual scan of the startup layers unlocked by cheaper launch: rockets, satellite data, connectivity, orbital logistics, servicing, in-space manufacturing, stations, and lunar infrastructure.</p>
+        <div class="cta reveal d3"><a class="btn" href="#map">Open the atlas →</a><a class="btn" href="#thesis">What matters?</a></div>
       </div>
-
-      <aside class="orbit-card reveal delay-2" aria-label="Space startup orbit diagram">
-        <div class="planet"></div>
-        <div class="sat s1"><b>Earth Data</b> Planet · ICEYE · Capella</div>
-        <div class="sat s2"><b>Launch</b> Rocket Lab · Firefly · Stoke</div>
-        <div class="sat s3"><b>Connectivity</b> AST · Myriota · Skylo</div>
-        <div class="sat s4"><b>Logistics</b> D-Orbit · Impulse · Orbit Fab</div>
-        <div class="sat s5"><b>Moon + Stations</b> Axiom · Vast · Intuitive Machines</div>
+      <aside class="mission-control reveal d2" aria-label="Visual orbit map">
+        <svg viewBox="0 0 640 620" role="img" aria-label="Orbital market diagram">
+          <ellipse class="orbit" cx="320" cy="315" rx="250" ry="210" transform="rotate(-17 320 315)"/>
+          <ellipse class="orbit c" cx="320" cy="315" rx="205" ry="145" transform="rotate(28 320 315)"/>
+          <ellipse class="orbit" cx="320" cy="315" rx="286" ry="82" transform="rotate(-5 320 315)"/>
+          <circle cx="320" cy="315" r="92" fill="url(#earthGrad)" class="earth"/>
+          <path d="M251 300c47 20 92 18 138-13M250 341c60-21 112-18 157 9" stroke="rgba(5,7,18,.35)" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <circle cx="214" cy="168" r="7" fill="#ff6b35"/><circle cx="486" cy="184" r="7" fill="#5ee7ff"/><circle cx="159" cy="432" r="7" fill="#91f77d"/><circle cx="490" cy="442" r="7" fill="#b892ff"/><circle cx="320" cy="548" r="7" fill="#ffd166"/><circle cx="316" cy="89" r="7" fill="#ff5fa2"/>
+          <defs><radialGradient id="earthGrad" cx="35%" cy="28%"><stop offset="0" stop-color="#fff7b0"/><stop offset=".36" stop-color="#ffd166"/><stop offset=".72" stop-color="#ff6b35"/><stop offset="1" stop-color="#3b1d68"/></radialGradient></defs>
+        </svg>
+        <div class="node launch"><b>Launch</b>Rocket Lab · Firefly · Gilmour</div>
+        <div class="node data"><b>Earth Data</b>Planet · ICEYE · Capella</div>
+        <div class="node connect"><b>Connectivity</b>AST · Myriota · Skylo</div>
+        <div class="node infra"><b>Infrastructure</b>Loft · Apex · Astranis</div>
+        <div class="node make"><b>Manufacturing</b>Varda · Space Forge</div>
+        <div class="node moon"><b>Lunar + Stations</b>Axiom · Vast · Intuitive</div>
       </aside>
     </header>
 
-    <div class="stats" aria-label="Summary statistics">
-      <div class="stat"><strong>10</strong><span>startup categories mapped</span></div>
-      <div class="stat"><strong>50+</strong><span>companies referenced</span></div>
-      <div class="stat"><strong>3</strong><span>opportunity horizons</span></div>
-      <div class="stat"><strong>AU</strong><span>local angle included</span></div>
-    </div>
+    <div class="ticker"><div class="metric"><strong>9</strong><span>startup layers</span></div><div class="metric"><strong>50+</strong><span>companies mapped</span></div><div class="metric"><strong>3</strong><span>time horizons</span></div><div class="metric"><strong>AU</strong><span>local wedge</span></div></div>
 
-    <section id="market">
-      <div class="section-head">
-        <h2>Market map</h2>
-        <p class="section-note">Cheaper launch enables more than rockets. The strongest business models usually turn orbital access into data, connectivity, logistics, or government-backed infrastructure.</p>
-      </div>
-
-      <div class="market-grid">
-        <article class="tile" data-index="01" style="--accent: var(--orange)">
-          <span class="tag">Launch</span>
-          <h3>Rockets are still brutal</h3>
-          <p>Small launch is crowded and SpaceX rideshare sets a hard price benchmark. Winners need sovereignty, responsiveness, custom orbits, or defence demand.</p>
-          <div class="companies"><span class="chip">Rocket Lab</span><span class="chip">Firefly</span><span class="chip">Stoke</span><span class="chip">Gilmour</span></div>
-        </article>
-
-        <article class="tile" data-index="02" style="--accent: var(--cyan)">
-          <span class="tag">Earth data</span>
-          <h3>The mature use case</h3>
-          <p>Optical, SAR, hyperspectral, thermal, weather, and emissions monitoring turn satellites into recurring data products.</p>
-          <div class="companies"><span class="chip">Planet</span><span class="chip">ICEYE</span><span class="chip">Capella</span><span class="chip">Pixxel</span><span class="chip">GHGSat</span></div>
-        </article>
-
-        <article class="tile" data-index="03" style="--accent: var(--green)">
-          <span class="tag">Connectivity</span>
-          <h3>Phones, sensors, remote assets</h3>
-          <p>Direct-to-device and low-power satellite IoT target coverage gaps across farms, oceans, mines, utilities, and emergency zones.</p>
-          <div class="companies"><span class="chip">AST SpaceMobile</span><span class="chip">Lynk</span><span class="chip">Skylo</span><span class="chip">Myriota</span></div>
-        </article>
-
-        <article class="tile" data-index="04" style="--accent: var(--violet)">
-          <span class="tag">Infrastructure</span>
-          <h3>Picks and shovels</h3>
-          <p>Standard satellite buses, hosted payloads, mission ops, and components may be more durable than yet another rocket bet.</p>
-          <div class="companies"><span class="chip">Loft Orbital</span><span class="chip">Apex</span><span class="chip">Astranis</span><span class="chip">York</span></div>
-        </article>
-
-        <article class="tile" data-index="05" style="--accent: var(--gold)">
-          <span class="tag">Orbital logistics</span>
-          <h3>Delivery vans for orbit</h3>
-          <p>Rideshare gets payloads close; space tugs move them to the right orbit. This becomes more valuable as launch becomes more like freight.</p>
-          <div class="companies"><span class="chip">D-Orbit</span><span class="chip">Impulse</span><span class="chip">Exotrail</span><span class="chip">Atomos</span></div>
-        </article>
-
-        <article class="tile" data-index="06" style="--accent: var(--pink)">
-          <span class="tag">Servicing</span>
-          <h3>Fix, fuel, track, remove</h3>
-          <p>More satellites create demand for refuelling, inspection, life extension, debris tracking, and eventually active cleanup.</p>
-          <div class="companies"><span class="chip">Orbit Fab</span><span class="chip">Astroscale</span><span class="chip">Starfish</span><span class="chip">LeoLabs</span></div>
-        </article>
-
-        <article class="tile" data-index="07" style="--accent: var(--cyan)">
-          <span class="tag">Manufacturing</span>
-          <h3>Factories in microgravity</h3>
-          <p>Still early, but high-value pharma and materials could justify launch and return if the microgravity advantage is real.</p>
-          <div class="companies"><span class="chip">Varda</span><span class="chip">Space Forge</span><span class="chip">Redwire</span><span class="chip">Space Tango</span></div>
-        </article>
-
-        <article class="tile" data-index="08" style="--accent: var(--orange)">
-          <span class="tag">Stations</span>
-          <h3>Post-ISS real estate</h3>
-          <p>Private stations are coming, but early demand will likely be NASA and government-heavy rather than pure private tourism.</p>
-          <div class="companies"><span class="chip">Axiom</span><span class="chip">Vast</span><span class="chip">Sierra</span><span class="chip">Starlab</span></div>
-        </article>
-
-        <article class="tile" data-index="09" style="--accent: var(--gold)">
-          <span class="tag">Lunar</span>
-          <h3>The Moon is government-led</h3>
-          <p>Lunar delivery and rovers are real through Artemis and CLPS. Lunar mining is still speculative and long-horizon.</p>
-          <div class="companies"><span class="chip">Intuitive Machines</span><span class="chip">Astrobotic</span><span class="chip">ispace</span><span class="chip">Astrolab</span></div>
-        </article>
+    <section id="map">
+      <div class="section-head"><h2>Visual market map</h2><p class="note">Think of the ecosystem as layers around cheaper launch. The closer layers are commercially real now; the outer layers get more speculative.</p></div>
+      <div class="visual-board">
+        <div class="map-panel">
+          <svg class="market-svg" viewBox="0 0 760 670" role="img" aria-label="Space startup market map">
+            <defs>
+              <radialGradient id="core" cx="35%" cy="32%"><stop offset="0" stop-color="#fff7b0"/><stop offset=".42" stop-color="#ffd166"/><stop offset="1" stop-color="#ff6b35"/></radialGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect x="10" y="10" width="740" height="650" rx="34" fill="rgba(255,255,255,.025)" stroke="rgba(246,240,220,.08)"/>
+            <circle cx="380" cy="330" r="86" fill="url(#core)" filter="url(#glow)"/>
+            <text x="380" y="318" text-anchor="middle" class="label">CHEAPER</text><text x="380" y="338" text-anchor="middle" class="label">LAUNCH</text><text x="380" y="358" text-anchor="middle" class="tiny" fill="#060814">SpaceX effect</text>
+            <circle cx="380" cy="330" r="156" fill="none" stroke="rgba(94,231,255,.22)" stroke-width="2" stroke-dasharray="8 8"/><circle cx="380" cy="330" r="246" fill="none" stroke="rgba(255,209,102,.18)" stroke-width="2" stroke-dasharray="10 10"/><circle cx="380" cy="330" r="315" fill="none" stroke="rgba(255,255,255,.11)" stroke-width="2" stroke-dasharray="5 10"/>
+            <g transform="translate(368 130)"><circle r="58" fill="#ff6b35"/><text text-anchor="middle" y="-6" class="label">Launch</text><text text-anchor="middle" y="14" class="label">providers</text><text text-anchor="middle" y="38" class="tiny">Rocket Lab · Stoke</text></g>
+            <g transform="translate(555 232)"><circle r="70" fill="#5ee7ff"/><text text-anchor="middle" y="-6" class="label">Earth</text><text text-anchor="middle" y="14" class="label">data</text><text text-anchor="middle" y="42" class="tiny">Planet · ICEYE</text></g>
+            <g transform="translate(540 455)"><circle r="62" fill="#91f77d"/><text text-anchor="middle" y="-6" class="label">Satellite</text><text text-anchor="middle" y="14" class="label">IoT</text><text text-anchor="middle" y="40" class="tiny">Myriota · Skylo</text></g>
+            <g transform="translate(238 476)"><circle r="67" fill="#b892ff"/><text text-anchor="middle" y="-6" class="label">Space</text><text text-anchor="middle" y="14" class="label">infra</text><text text-anchor="middle" y="42" class="tiny">Loft · Apex</text></g>
+            <g transform="translate(210 238)"><circle r="60" fill="#ffd166"/><text text-anchor="middle" y="-5" class="label">Orbital</text><text text-anchor="middle" y="15" class="label">logistics</text><text text-anchor="middle" y="40" class="tiny">Impulse · D-Orbit</text></g>
+            <g transform="translate(380 590)"><circle r="51" fill="#ff5fa2"/><text text-anchor="middle" y="-5" class="label">Servicing</text><text text-anchor="middle" y="16" class="label">+ debris</text></g>
+            <g transform="translate(104 330)"><circle r="48" fill="#f7a8ff"/><text text-anchor="middle" y="-4" class="label">In-space</text><text text-anchor="middle" y="16" class="label">making</text></g>
+            <g transform="translate(662 330)"><circle r="48" fill="#f4f0dc"/><text text-anchor="middle" y="-4" class="label">Private</text><text text-anchor="middle" y="16" class="label">stations</text></g>
+            <g transform="translate(380 55)"><circle r="45" fill="#d8ff7a"/><text text-anchor="middle" y="-2" class="label">Lunar</text><text text-anchor="middle" y="18" class="label">economy</text></g>
+          </svg>
+        </div>
+        <aside class="side-panel">
+          <div class="legend">
+            <h3>Read it like an atlas</h3>
+            <div class="legend-item"><span class="dot" style="--c:var(--cyan)"></span><div><b>Most mature</b><p>Earth observation, SAR, weather, climate, defence data.</p></div></div>
+            <div class="legend-item"><span class="dot" style="--c:var(--green)"></span><div><b>Australia-friendly</b><p>Satellite IoT, mining, remote infrastructure, agriculture.</p></div></div>
+            <div class="legend-item"><span class="dot" style="--c:var(--gold)"></span><div><b>Second-order launch effect</b><p>Rideshare creates demand for orbital tugs and last-mile delivery.</p></div></div>
+            <div class="legend-item"><span class="dot" style="--c:var(--pink)"></span><div><b>Early but important</b><p>Servicing, refuelling, debris removal, reentry manufacturing.</p></div></div>
+          </div>
+          <div class="horizon">
+            <h3>Time horizon</h3>
+            <div class="bars">
+              <div class="bar" style="--w:92%;--c:var(--cyan)"><b>Now: data + defence + IoT</b><span>Real customers and clearer budgets.</span></div>
+              <div class="bar" style="--w:65%;--c:var(--gold)"><b>Next: orbital infrastructure</b><span>Tugs, servicing, refuelling, reentry capsules.</span></div>
+              <div class="bar" style="--w:35%;--c:var(--violet)"><b>Later: Moon + mega stations</b><span>Government-led and longer payback.</span></div>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
     <section id="thesis">
-      <div class="insight">
-        <div class="big-card">
-          <blockquote>Don't ask “who builds the next SpaceX?” Ask <span>which Earth problem gets 10x easier from orbit?</span></blockquote>
-          <p>The strongest near-term opportunities are not glamorous sci-fi markets. They are practical: defence intelligence, climate risk, weather, mining, agriculture, remote IoT, and satellite operations.</p>
-        </div>
-        <div class="rank-card">
-          <div class="section-head" style="margin-bottom:18px">
-            <h2 style="font-size:38px">Opportunity horizon</h2>
-          </div>
-          <div class="rank-list">
-            <div class="rank"><em>1</em><div><b>Commercially real</b><small>Earth data, SAR, defence, IoT, weather, satellite buses, space tracking</small></div><span class="horizon">Now</span></div>
-            <div class="rank"><em>2</em><div><b>Emerging infrastructure</b><small>Orbital transfer, servicing, refuelling, debris removal, reentry capsules</small></div><span class="horizon">Next</span></div>
-            <div class="rank"><em>3</em><div><b>Speculative frontier</b><small>Lunar mining, asteroid mining, large private stations, space solar power</small></div><span class="horizon">Later</span></div>
-          </div>
+      <div class="thesis-grid">
+        <div class="quote"><blockquote>Not “who builds the next SpaceX?”<br><span class="hot">Which Earth problem gets 10x easier from orbit?</span></blockquote><p>That framing points to more practical startup wedges: climate risk, defence intelligence, weather, mining, agriculture, remote IoT, and satellite operations.</p></div>
+        <div class="flow">
+          <div class="flow-step"><div class="badge" style="--c:var(--orange)">1</div><div><h3>Launch gets cheap</h3><p>More frequent rideshare and reusable rockets lower the cost of experimentation.</p></div></div>
+          <div class="flow-step"><div class="badge" style="--c:var(--cyan)">2</div><div><h3>Constellations become viable</h3><p>Small satellites can be deployed, refreshed, and scaled like infrastructure.</p></div></div>
+          <div class="flow-step"><div class="badge" style="--c:var(--green)">3</div><div><h3>Data/connectivity markets form</h3><p>Companies sell insights, monitoring, connectivity, and mission services — not space for its own sake.</p></div></div>
+          <div class="flow-step"><div class="badge" style="--c:var(--gold)">4</div><div><h3>Orbital services follow</h3><p>More satellites create demand for tugs, tracking, refuelling, repair, and cleanup.</p></div></div>
         </div>
       </div>
     </section>
 
     <section id="australia">
-      <div class="section-head">
-        <h2>Australia angle</h2>
-        <p class="section-note">Australia probably does not need to build “the next SpaceX” to win. Better local wedges are remote sensing, mining, agriculture, climate resilience, launch geography, and defence space awareness.</p>
-      </div>
-      <div class="australia">
-        <article class="au-card">
-          <h3>Gilmour Space</h3>
-          <p>Queensland launch startup building Eris, aiming to give Australia sovereign orbital launch capability.</p>
-          <a href="https://www.gspacetech.com/">Visit company →</a>
-        </article>
-        <article class="au-card">
-          <h3>Equatorial Launch Australia</h3>
-          <p>Northern Territory launch-site operator. A picks-and-shovels model for regional launch infrastructure.</p>
-          <a href="https://ela.space/">Visit company →</a>
-        </article>
-        <article class="au-card">
-          <h3>Myriota</h3>
-          <p>Adelaide satellite IoT company for low-power remote sensors across agriculture, utilities, environment, and logistics.</p>
-          <a href="https://myriota.com/">Visit company →</a>
-        </article>
-        <article class="au-card">
-          <h3>Fleet Space</h3>
-          <p>Satellite-connected sensing and mineral exploration technology with a strong mining/resources wedge.</p>
-          <a href="https://fleetspace.com/">Visit company →</a>
-        </article>
+      <div class="section-head"><h2>Australia wedge</h2><p class="note">The local opportunity is very visual and practical: vast land, remote assets, mining, agriculture, bushfire risk, and useful launch geography.</p></div>
+      <div class="au-layout">
+        <div class="au-map">
+          <h3>Local ecosystem map</h3>
+          <svg class="au-svg" viewBox="0 0 560 430" role="img" aria-label="Australia space startup map">
+            <path d="M122 236c18-61 70-112 133-128 54-13 125 2 169 35 39 30 67 80 55 126-15 57-83 91-149 95-73 4-153-19-192-67-15-18-23-39-16-61z" fill="rgba(255,209,102,.11)" stroke="rgba(255,209,102,.45)" stroke-width="2"/>
+            <circle cx="374" cy="164" r="11" fill="#ff6b35"/><text x="392" y="168" class="small-label">Gilmour · QLD launch</text>
+            <circle cx="300" cy="276" r="11" fill="#91f77d"/><text x="318" y="280" class="small-label">Myriota · Adelaide IoT</text>
+            <circle cx="276" cy="250" r="11" fill="#5ee7ff"/><text x="92" y="254" class="small-label">Fleet · mining sensing</text>
+            <circle cx="335" cy="122" r="11" fill="#ffd166"/><text x="354" y="126" class="small-label">ELA · NT launch site</text>
+            <path d="M335 122C290 210 275 235 276 250M374 164c-8 33-38 82-74 112" stroke="rgba(255,255,255,.18)" stroke-dasharray="6 8" fill="none"/>
+          </svg>
+        </div>
+        <div class="au-cards">
+          <article class="au-card"><h4>Gilmour Space</h4><p>Queensland launch startup building sovereign orbital launch capability.</p><a href="https://www.gspacetech.com/">Visit →</a></article>
+          <article class="au-card"><h4>Equatorial Launch Australia</h4><p>Northern Territory launch-site infrastructure; picks-and-shovels model.</p><a href="https://ela.space/">Visit →</a></article>
+          <article class="au-card"><h4>Myriota</h4><p>Low-power satellite IoT for remote sensors and infrastructure.</p><a href="https://myriota.com/">Visit →</a></article>
+          <article class="au-card"><h4>Fleet Space</h4><p>Satellite-connected sensing for mineral exploration and resources.</p><a href="https://fleetspace.com/">Visit →</a></article>
+        </div>
       </div>
     </section>
 
-    <footer>
-      <div class="footer-row">
-        <div>Space Startup Market Map · quick research artifact</div>
-        <div>Built from Ricky's space startup investigation</div>
-      </div>
-    </footer>
+    <footer><div class="footer-row"><div>Space Startup Atlas · visual research artifact</div><div>Built from Ricky's space startup investigation</div></div></footer>
   </div>
 </body>
 </html>
